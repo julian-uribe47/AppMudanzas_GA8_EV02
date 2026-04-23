@@ -83,7 +83,7 @@ public class ClienteServlet extends HttpServlet {
         Cliente cliente = new Cliente(nombres, apellidos, telefono, correo, direccion);
         clienteDAO.insertarCliente(cliente);
 
-        response.sendRedirect("ClienteServlet?accion=listar");
+        response.sendRedirect("ClienteServlet?accion=listar&mensaje=Cliente guardado correctamente");
     }
 
     private void editarCliente(HttpServletRequest request, HttpServletResponse response)

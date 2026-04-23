@@ -3,20 +3,53 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>App de Mudanzas</title>
+    <title>Inicio - App Mudanzas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
 </head>
 <body class="bg-light">
-    <div class="container py-5">
-        <div class="card shadow-lg">
-            <div class="card-body text-center p-5">
-                <h1 class="display-5 fw-bold text-primary">App de Mudanzas</h1>
-                <p class="lead mt-3">Módulo de gestión de clientes con Java, JDBC, Servlet, JSP y MySQL.</p>
-                <a href="ClienteServlet?accion=listar" class="btn btn-primary btn-lg mt-3">
-                    Ir al módulo de clientes
-                </a>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div style="background-color: white; padding: 6px 10px; border-radius: 8px;">
+                <a href="${pageContext.request.contextPath}/index.jsp">
+    <img src="${pageContext.request.contextPath}/img/logo.png" class="logo">
+</a>
             </div>
+            <span>App Cotizaciones - Mudanzas</span>
         </div>
     </div>
+
+    <!-- Contenido -->
+    <div class="container py-5 text-center">
+
+        <h1 class="mb-4 fw-bold">Bienvenido</h1>
+        <p class="mb-5">Solicita tu cotización de mudanza de manera rápida y sencilla.</p>
+
+        <div class="row justify-content-center g-4">
+
+            <!-- Cliente -->
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h3>Cotizar Mudanza</h3>
+                    <p>Calcula el valor estimado de tu mudanza</p>
+                    <a href="cotizar.jsp" class="btn btn-danger">Cotizar ahora</a>
+                </div>
+            </div>
+
+            <!-- Admin -->
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h3>Administrador</h3>
+                    <p>Accede al panel de gestión del sistema</p>
+                    <a href="login.jsp" class="btn btn-secondary">Ingresar</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
 </body>
 </html>

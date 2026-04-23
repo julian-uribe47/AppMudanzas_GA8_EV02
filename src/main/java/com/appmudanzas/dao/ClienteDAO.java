@@ -120,4 +120,33 @@ public class ClienteDAO {
             return false;
         }
     }
+    // Insertar cliente desde cotización
+    public int insertarClienteYRetornarId(Cliente cliente) {
+        int idGenerado = 0;
+
+        String sql = "INSERT INTO cliente (nombres, apellidos, telefono, correo, direccion) VALUES (?, ?, ?, ?, ?)";
+
+        try {
+            Connection con = Conexion.getConexion();
+            PreparedStatement ps = con.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
+
+            ps.setString(1, cliente.getNombres());
+            ps.setString(2, cliente.getApellidos());
+            ps.setString(3, cliente.getTelefono());
+            ps.setString(4, cliente.getCorreo());
+            ps.setString(5, "No especificada");
+
+            ps.executeUpdate();
+
+            ResultSet rs = ps.getGeneratedKeys();
+            if (rs.next()) {
+                idGenerado = rs.getInt(1);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return idGenerado;
+    }
 }
